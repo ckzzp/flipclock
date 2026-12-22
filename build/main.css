@@ -27992,18 +27992,16 @@ page-home .clock.flip-clock-wrapper ul {
 }
 
 /* ============================================================
-   2026-12-22 PWA 修正
-   1) 主题页预览数字缩小：原 font-size:22vw 在横屏(844x390)约186px，
-      远超卡片 18vw x 46vh，数字溢出；改用 vmin（短边基准），横竖屏都在卡内。
-   2) 竖屏启动时整体旋转 90° 呈现横屏布局。iOS Safari/PWA 不支持
-      screen.orientation.lock，只能用 CSS 旋转兜底；物理横屏时媒体查询
-      失效，自动恢复原生横屏。
+   2026-12-22 PWA 修正：主题页预览数字缩小
+   原 font-size:22vw 在横屏(844x390)约186px，远超卡片 18vw x 46vh，
+   数字溢出；改用 vmin（短边基准），横竖屏都在卡内。
+   （竖屏强制横屏的旋转方案已按用户要求撤销，恢复系统原生方向。）
    ============================================================ */
 
-/* ---- 1. 主题页预览时钟：保留原卡片尺寸，只把数字收进卡内 ----
+/* ---- 主题页预览时钟：保留原卡片尺寸，只把数字收进卡内 ----
    原规则 width:18vw / height:46vh / font-size:22vw，横屏时字号(≈186px)
-   超过卡高(≈179px)导致溢出。vmin 取短边，横屏=vh、竖屏旋转后=vw，
-   数值在两种姿态下都一致；卡片尺寸对齐原版 18vw×46vh。 */
+   超过卡高(≈179px)导致溢出。vmin 取短边，横屏=vh、竖屏=vw，
+   两种姿态下都按短边缩放；卡片尺寸对齐原版 18vw×46vh。 */
 page-themes .flip-clock-wrapper ul {
   width: 39vmin !important;
   height: 46vmin !important;
@@ -28017,60 +28015,4 @@ page-themes .flip-clock-wrapper ul li {
 page-themes .flip-clock-wrapper ul li a div div.inn {
   font-size: 28vmin !important;
   line-height: 45vmin !important;
-}
-
-/* ---- 2. 竖屏强制横屏呈现 ---- */
-@media (orientation: portrait) {
-  html, body {
-    overflow: hidden !important;
-    height: 100% !important;
-    background: #000 !important;
-  }
-  ion-app {
-    position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    width: 100vh !important;
-    height: 100vw !important;
-    margin-top: -50vw !important;
-    margin-left: -50vh !important;
-    transform: rotate(90deg) !important;
-    transform-origin: center center !important;
-    overflow: hidden !important;
-    background: #000 !important;
-  }
-  /* 首页时钟：竖屏物理短边是 vw，用 vmin 复刻横屏 vh 基准 */
-  page-home .clock.flip-clock-wrapper ul {
-    width: 25vmin !important;
-    height: 38vmin !important;
-  }
-  page-home .flip-clock-wrapper ul li {
-    line-height: 35.5vmin !important;
-  }
-  page-home .flip-clock-wrapper ul li a div div.inn {
-    font-size: 30vmin !important;
-  }
-  page-home .flip-clock-divider {
-    height: 38vmin !important;
-    margin-top: 1vmin !important;
-  }
-  page-home .flip-clock-dot.top {
-    top: 40% !important;
-  }
-  page-home .flip-clock-dot.bottom {
-    bottom: 40% !important;
-  }
-  page-home .clock-holder {
-    width: 100% !important;
-    height: 100% !important;
-  }
-  /* 主题页容器铺满旋转后的视口 */
-  page-themes .clock-holder,
-  page-themes .seconds-holder {
-    width: 100% !important;
-    height: 100% !important;
-  }
-  page-themes ion-content {
-    overflow: hidden !important;
-  }
 }
