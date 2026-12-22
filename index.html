@@ -21,7 +21,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="翻页时钟">
 
-  <link href="build/main.css?v=20261124d" rel="stylesheet">
+  <link href="build/main.css?v=20261222a" rel="stylesheet">
 
 </head>
 <body>
@@ -44,6 +44,24 @@
           .catch(function (err) { console.error('service worker error', err); });
       });
     }
+  </script>
+
+  <script>
+    /* 尝试锁定横屏：Android Chrome 安装为 PWA 后支持；iOS Safari/PWA 不支持，
+       由 main.css 中 @media (orientation: portrait) 的旋转兜底呈现横屏。 */
+    (function () {
+      function lockLandscape() {
+        try {
+          if (screen.orientation && typeof screen.orientation.lock === 'function') {
+            var p = screen.orientation.lock('landscape');
+            if (p && typeof p.catch === 'function') { p.catch(function () {}); }
+          }
+        } catch (e) {}
+      }
+      window.addEventListener('load', function () { setTimeout(lockLandscape, 300); });
+      document.addEventListener('touchstart', lockLandscape, { once: true, passive: true });
+      document.addEventListener('click', lockLandscape, { once: true });
+    })();
   </script>
 </body>
 </html>
