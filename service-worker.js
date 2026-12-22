@@ -1,7 +1,7 @@
 /* Flip Clock PWA service worker */
 'use strict';
 
-var CACHE_NAME = 'flipclock-v6';
+var CACHE_NAME = 'flipclock-v7';
 var CORE_ASSETS = [
   './',
   './index.html',
